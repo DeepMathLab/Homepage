@@ -1,6 +1,6 @@
 # DEEP-MATH Lab
 
-English-only static website for DEEP-MATH Lab, led by Hyunju Kim at KENTECH. The public origin is [deepmathlab.github.io](https://deepmathlab.github.io/). DEEP-MATH expands to Deep-learning Engineering and Explanatory Principles in Mathematics, following the professor's 2025 lab introduction.
+English-only static website for DEEP-MATH Lab, led by Hyunju Kim at KENTECH. The public origin is [Homepage](https://deepmathlab.github.io/Homepage/). DEEP-MATH expands to Deep-learning Engineering and Explanatory Principles in Mathematics, following the professor's 2025 lab introduction.
 
 ## Build and pages
 
