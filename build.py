@@ -11,11 +11,9 @@ DATA = json.loads((ROOT / 'site.json').read_text(encoding='utf-8'))
 PUBLIC_ORIGIN = 'https://deepmathlab.github.io/'
 ASSET_VERSION = DATA['site_version']
 SHARE_IMAGE = PUBLIC_ORIGIN + 'share-card.png?v=' + ASSET_VERSION
-PAGES = ['home', 'research', 'people', 'publications', 'join', 'contact', 'not-found']
+PAGES = ['home', 'research', 'people', 'publications', 'news', 'join', 'contact', 'not-found']
 if DATA.get('resources'):
     PAGES.append('resources')
-if DATA.get('news'):
-    PAGES.append('news')
 SYMBOLS = {
     'geometry': '<path d="M8 39 24 9l28 10-14 28Z M8 39l44-20M24 9l14 38M14 28l29-4M18 19l28 11M18 42l13-31M28 45l12-30"/><circle cx="24" cy="9" r="2"/><circle cx="38" cy="47" r="2"/>',
     'fractional': '<path d="M8 46h46M12 48V10M12 42C16 21 19 15 23 29s7 13 11 2 7-6 10-3 5 2 9-1"/><path d="M12 42c8-5 13-9 20-12s13-5 21-6" stroke-dasharray="3 4"/>',
@@ -205,12 +203,13 @@ def render(page='home', page_path=None):
     else:
         entries = DATA[page]
         cards = ''.join(f'<article class="content-callout"><p class="eyebrow">{esc(item.get("date", item.get("type", "")))}</p><h2>{t(item["title"])}</h2><p>{t(item.get("summary", item.get("description", "")))}</p>{link(t(item["title"]), item["url"]) if item.get("url") else ""}</article>' for item in entries)
+        if not cards:
+            cards = f'<p class="empty-state">{c(page + "_empty")}</p>'
         content = page_hero(c(page + '_title'), c(page + '_intro')) + f'<section class="page-content container">{cards}</section>'
 
     nav_items = dict(DATA['nav'])
-    for key in ['resources', 'news']:
-        if key in PAGES:
-            nav_items[key] = {'en': key.title(), 'ko': '자료' if key == 'resources' else '소식'}
+    if 'resources' in PAGES:
+        nav_items['resources'] = {'en': 'Resources', 'ko': '자료'}
     navigation = ''.join('<a href="{}"{}>{}</a>'.format(r(key), ' aria-current="page"' if key == page else '', t(label)) for key, label in nav_items.items())
     footer_links = ''.join(f'<a href="{r(key)}">{t(label)}</a>' for key, label in nav_items.items())
     return f'''<!doctype html>

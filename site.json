@@ -21,6 +21,7 @@
     "research": "Research",
     "people": "People",
     "publications": "Publications",
+    "news": "News",
     "join": "Join",
     "contact": "Contact"
   },
@@ -107,6 +108,7 @@
     "resources_intro": "Public research tools, datasets, and learning materials from the group.",
     "news_title": "News & events.",
     "news_intro": "Updates from the group’s research and academic activities.",
+    "news_empty": "News and announcements will be posted here.",
     "all_topics": "All topics",
     "topic_fractional": "Fractional equations",
     "topic_geometry": "Geometric methods",
